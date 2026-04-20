@@ -1,0 +1,16 @@
+name: queue-check
+
+on:
+  pull_request:
+    branches: [ main ]
+  merge_group:
+    branches: [ main ]
+
+jobs:
+  queue-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate merge queue workflow trigger
+        run: |
+          echo "event=${{ github.event_name }}"
+          echo "ref=${{ github.ref }}"
